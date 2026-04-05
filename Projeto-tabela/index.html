@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabela Do Brasileirão 2026</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f0f0f0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #b30000;
+        }
+        p {
+            text-align: center;
+            font-size: large;
+        }
+        table {
+            width: 80%;
+            border-collapse: collapse;
+            margin: 0 auto;
+        }
+        th {
+            background-color: #b30000;
+            color: white;
+            padding: 10px;
+        }
+        td {
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #ffe6e6;
+        }
+        td.time {
+            cursor: pointer; /* deixa parecendo link */
+            color: blue;
+            text-decoration: underline;
+        }
+        #historia {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 16px;
+            padding: 10px;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            width: 60%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Tabela do Brasileirão 2026</h1>
+    <p>A tabela do Brasileirão atualizada com os jogos de hoje</p>
+
+    <table border="1">
+        <tr>
+            <th>Posição</th>
+            <th>Time</th>
+            <th>Pontos</th>
+        </tr>
+        <tr><td>1</td><td class="time">Palmeiras</td><td>45</td></tr>
+        <tr><td>2</td><td class="time">Fluminense</td><td>42</td></tr>
+        <tr><td>3</td><td class="time">Bahia</td><td>40</td></tr>
+        <tr><td>4</td><td class="time">São Paulo</td><td>38</td></tr>
+        <tr><td>5</td><td class="time">Atlético-PR</td><td>36</td></tr>
+        <tr><td>6</td><td class="time">Flamengo</td><td>34</td></tr>
+        <tr><td>7</td><td class="time">Coritiba</td><td>33</td></tr>
+        <tr><td>8</td><td class="time">Vasco da Gama</td><td>31</td></tr>
+        <tr><td>9</td><td class="time">Grêmio</td><td>30</td></tr>
+        <tr><td>10</td><td class="time">Atlético-MG</td><td>28</td></tr>
+        <tr><td>11</td><td class="time">EC Vitória</td><td>27</td></tr>
+        <tr><td>12</td><td class="time">Corinthians</td><td>26</td></tr>
+        <tr><td>13</td><td class="time">Botafogo</td><td>25</td></tr>
+        <tr><td>14</td><td class="time">Internacional</td><td>24</td></tr>
+        <tr><td>15</td><td class="time">Bragantino</td><td>23</td></tr>
+        <tr><td>16</td><td class="time">Santos</td><td>22</td></tr>
+        <tr><td>17</td><td class="time">Chapecoense</td><td>20</td></tr>
+        <tr><td>18</td><td class="time">Cruzeiro</td><td>19</td></tr>
+        <tr><td>19</td><td class="time">Remo</td><td>18</td></tr>
+        <tr><td>20</td><td class="time">Mirassol</td><td>16</td></tr>
+    </table>
+
+    <div id="historia">Clique em um time para ver a história.</div>
+
+    <script>
+        const times = document.querySelectorAll('.time');
+
+        times.forEach(td => {
+            td.addEventListener('click', () => {
+                let time = td.innerText.trim();
+                let texto = '';
+
+                switch(time) {
+                    case 'Flamengo': texto = 'O Flamengo foi fundado em 1895 e é um dos clubes mais populares do Brasil.'; break;
+                    case 'Palmeiras': texto = 'O Palmeiras foi fundado em 1914 e é conhecido como Verdão.'; break;
+                    case 'Corinthians': texto = 'O Corinthians foi fundado em 1910 e tem uma enorme torcida no país.'; break;
+                    case 'Fluminense': texto = 'O Fluminense foi fundado em 1902 e é conhecido como Tricolor das Laranjeiras.'; break;
+                    case 'Bahia': texto = 'O Bahia foi fundado em 1931 e é o maior clube da Bahia.'; break;
+                    case 'São Paulo': texto = 'O São Paulo FC foi fundado em 1930 e é tricampeão mundial.'; break;
+                    case 'Atlético-PR': texto = 'O Atlético-PR foi fundado em 1924, conhecido como Furacão.'; break;
+                    case 'Coritiba': texto = 'O Coritiba foi fundado em 1909 e tem uma grande torcida no Paraná.'; break;
+                    case 'Vasco da Gama': texto = 'O Vasco da Gama foi fundado em 1898 e é tricampeão brasileiro.'; break;
+                    case 'Grêmio': texto = 'O Grêmio foi fundado em 1903 e é tricampeão da Libertadores.'; break;
+                    case 'Atlético-MG': texto = 'O Atlético-MG foi fundado em 1908 e tem a maior torcida de Minas Gerais.'; break;
+                    case 'EC Vitória': texto = 'O Vitória foi fundado em 1899 e é um dos maiores clubes da Bahia.'; break;
+                    case 'Botafogo': texto = 'O Botafogo foi fundado em 1904 e é conhecido como Estrela Solitária.'; break;
+                    case 'Internacional': texto = 'O Internacional foi fundado em 1909 e tem grande rivalidade com o Grêmio.'; break;
+                    case 'Bragantino': texto = 'O Bragantino foi fundado em 1928 e tem o apelido de Massa Bruta.'; break;
+                    case 'Santos': texto = 'O Santos FC foi fundado em 1912 e é famoso pelo Pelé.'; break;
+                    case 'Chapecoense': texto = 'A Chapecoense foi fundada em 1973 e é conhecida pelo trágico acidente aéreo de 2016.'; break;
+                    case 'Cruzeiro': texto = 'O Cruzeiro foi fundado em 1921 e é tetracampeão brasileiro.'; break;
+                    case 'Remo': texto = 'O Remo foi fundado em 1905 e é o maior clube do Pará.'; break;
+                    case 'Mirassol': texto = 'O Mirassol foi fundado em 1925 e é um clube do interior de São Paulo.'; break;
+                    default: texto = 'História não disponível para este time.';
+                }
+
+                document.getElementById('historia').innerText = texto;
+            });
+        });
+    </script>
+</body>
+</html>
